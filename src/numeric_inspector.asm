@@ -28,6 +28,20 @@ verify_status resq 1
 section .text
 global main
 main:
-    mov rbp, rsp
-    xor eax, eax
-    ret
+mov rbp, rsp ; needed for correct debugging 
+push rbx ;must be preserved, restored at the end
+; ======== Part B ==========
+; ======== Task 1 ==========    
+mov rax, [first_number] ; 64-bit load
+mov rbx, [second_number] ; 64-bit load
+movzx r8, byte [byte_value] ; 8 bit zero-extended
+movzx r9, word [word_value] ; 16 bit zero-extended
+mov r10d, [dword_value] ; 32-bit write auto-zeroes upper 32 bits
+mov r11, [qword_value] ; 64-bit load
+; ======== Task 2 ========
+mov [saved_first], rax
+mov [saved_second], rbx
+mov [saved_byte], r8b ; r8b = lowest byte of r8
+mov [saved_word], r9w ; r9w = lowest 16 bits of r9
+mov [saved_dword], r10d ; r10d = lowest 32 bits of r10
+mov [saved_qword], r11
